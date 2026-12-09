@@ -3,6 +3,7 @@ import { SERVICE_PAGES } from '../pages-data'
 import type { ServicePageData } from '../pages-data'
 import { PageHero } from '../components/PageHero'
 import { Portfolio } from '../components/Portfolio'
+import { Mechanics } from '../components/Mechanics'
 import { ProductGroupView, Questions, Steps, Visit, useReveal } from '../components/Sections'
 
 function Lead({ page }: { page: ServicePageData }) {
@@ -60,6 +61,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
     <>
       <PageHero crumb={page.name} title={page.h1} intro={page.intro} photo={page.photo} />
       <Lead page={page} />
+      <Mechanics slug={page.slug} />
       {group && (
         <section id="produkte" ref={products} tabIndex={-1} className="products products--page" aria-label={`${page.name}: Produkte`}>
           <ProductGroupView group={group} detailed />

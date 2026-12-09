@@ -8,7 +8,7 @@ Gardinen, Sonnenschutz, Insektenschutz und Polsterei.
 ## Aufbau
 
 - **Startseite**, hell und ohne Rahmen, oben eine schlanke Leiste: Startbild, Leistungen (Insektenschutz zuerst), Arbeiten aus der Polsterei zum Durchwischen (mit Vorher-Fotos), Marken, Ablauf, Über mich, Fragen, Kontakt mit eigenem Stadtplan.
-- **Unterseiten** für Suchbegriffe wie „Insektenschutz Düren“: `/insektenschutz`, `/sonnenschutz`, `/gardinen`, `/polsterei` (mit den Arbeiten), `/raumausstatter-dueren`.
+- **Unterseiten** für Suchbegriffe wie „Insektenschutz Düren“: `/insektenschutz`, `/sonnenschutz`, `/gardinen`, `/polsterei` (mit den Arbeiten), `/raumausstatter-dueren`. Jede Leistungsseite hat „So funktioniert’s“: feine Strichzeichnungen der Systeme (Spannrahmen, Plissee, Vorhang, Polsteraufbau …), die man mit einem Regler bewegt.
 - **Rechtliches:** `/impressum`, `/datenschutz`.
 - Alte Adressen (`/leistungen`, `/ueber-mich`, `/kontakt`, `/partner`, `/galerie`) leiten auf die passenden Abschnitte der Startseite weiter.
 
@@ -43,6 +43,7 @@ npm run map       # Stadtplan aus OpenStreetMap neu zeichnen
 | Datei | Inhalt |
 |---|---|
 | `src/content.ts` | Kontaktdaten, Startseiten-Texte, Produkte, Marken, Fragen |
+| `src/mechanics.tsx` | Zeichnungen und Texte für „So funktioniert’s“ auf den Leistungsseiten |
 | `src/pages-data.ts` | Unterseiten (Texte, Fragen), Seitentitel und -beschreibungen, Weiterleitungen |
 | `src/portfolio.ts` | Arbeiten aus der Polsterei (Reihenfolge, Titel, Texte, Vorher-Fotos) |
 | `src/seo.ts` | Kopfdaten, strukturierte Daten für Google, Bilder der Sitemap, `llms.txt` |

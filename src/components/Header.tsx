@@ -84,10 +84,10 @@ export function Header({ open, onOpenChange, path }: Props) {
           </span>
         </a>
         <nav className="topbar-nav" aria-label="Schnellnavigation">
-          {NAV.filter((item) => item.top).map((item) => link(item, 'label'))}
+          {NAV.filter((item) => item.top).map((item) => link(item, 'topbar-link'))}
         </nav>
         <div className="topbar-end">
-          <a className="topbar-phone label" href={SHOP.phoneHref} aria-label={`Anrufen: ${SHOP.phoneDisplay}`}>
+          <a className="topbar-phone" href={SHOP.phoneHref} aria-label={`Anrufen: ${SHOP.phoneDisplay}`}>
             <svg className="topbar-phone-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path
                 fill="currentColor"
