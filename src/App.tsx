@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { BottomBar, Frame } from './components/Frame'
+import { Header } from './components/Header'
 import { Home } from './pages/Home'
 import { ServicePage } from './pages/ServicePage'
 import { Dueren } from './pages/Dueren'
@@ -48,11 +48,10 @@ export default function App({ path }: { path: string }) {
       >
         Zum Inhalt springen
       </a>
-      <Frame open={menuOpen} onOpenChange={setMenuOpen} home={path === '/'} />
+      <Header open={menuOpen} onOpenChange={setMenuOpen} path={path} />
       <main id="main" ref={mainRef} tabIndex={-1} inert={menuOpen}>
         <Page path={path} />
       </main>
-      <BottomBar />
     </>
   )
 }

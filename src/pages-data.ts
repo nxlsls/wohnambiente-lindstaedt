@@ -18,44 +18,55 @@ export type ServicePageData = {
 
 export const SERVICE_PAGES: ServicePageData[] = [
   {
-    slug: 'gardinen',
-    name: 'Gardinen',
-    groupId: 'p-gardinen',
-    h1: 'Gardinen nach Maß in Kreuzau & Düren',
+    slug: 'insektenschutz',
+    name: 'Insektenschutz',
+    groupId: 'p-insektenschutz',
+    h1: 'Insektenschutz & Fliegengitter in Kreuzau & Düren',
     intro:
-      'Maßgefertigte Gardinen für Ihr Zuhause in Kreuzau, Düren und Umgebung. Ich berate Sie persönlich, nehme präzise Maß und montiere Ihre neuen Gardinen fachgerecht – alles aus einer Hand.',
-    photo: { name: 'gardinen', width: 1800, alt: 'Maßgefertigte Gardinen' },
+      'Genießen Sie frische Luft ohne lästige Insekten. Ich fertige Fliegengitter und Insektenschutz für Fenster, Türen und Lichtschächte nach Maß – für Kreuzau, Düren und die ganze Region, passgenau gefertigt und professionell montiert.',
+    photo: { name: 'schiebetuer', width: 1400, alt: 'Frau öffnet eine Insektenschutz-Schiebetür an der Terrasse' },
     lead: {
-      title: 'Individuelle Gardinen nach Maß',
+      title: 'Frische Luft ohne Mücken',
       paragraphs: [
-        'Gardinen sind mehr als nur Dekoration – sie schaffen Atmosphäre, regulieren das Licht und schützen Ihre Privatsphäre. Bei Wohnambiente Lindstädt erhalten Sie Gardinen, die perfekt zu Ihrem Wohnstil passen.',
-        'Ich komme zu Ihnen nach Hause, berate Sie ausführlich zu Stoffen, Farben und Designs und nehme präzise Maß. So erhalten Sie Gardinen, die nicht nur schön aussehen, sondern auch perfekt passen.',
+        'Welches Fliegengitter passt, hängt von Ihren Fenstern und Türen ab: Spannrahmen für Fenster, die selten geöffnet werden, Drehrahmen für Fenster mit Dreh-Kipp-Funktion, Pendel- oder Schiebetüren für Terrasse und Balkon.',
+        'Auch für Dachfenster und Kellerlichtschächte gibt es passende Lösungen. Ich messe alles bei Ihnen vor Ort aus, lasse es passgenau fertigen und montiere es fachgerecht.',
       ],
       features: [
         'Kostenlose Beratung bei Ihnen zu Hause',
-        'Große Auswahl an Stoffen und Designs',
-        'Präzises Aufmaß vor Ort',
-        'Maßanfertigung in höchster Qualität',
+        'Passgenau gefertigt',
+        'Für Fenster, Türen und Lichtschächte',
+        'Lösungen auch für Dachfenster',
         'Professionelle Montage',
-        'Langjährige Erfahrung',
       ],
     },
     faqs: [
       {
-        q: 'Wie läuft eine Gardinen-Beratung bei Ihnen ab?',
-        a: 'Ich komme zu Ihnen nach Hause mit Stoffmustern, Katalogen und Ideen. Gemeinsam schauen wir uns Ihre Räume an, besprechen Ihre Wünsche bezüglich Stil, Lichteinfall und Pflegeleichtigkeit. Ich nehme direkt Maß und erstelle Ihnen ein unverbindliches Angebot.',
+        q: 'Ist ein Fliegengitter dasselbe wie Insektenschutz?',
+        a: 'Ja, gemeint ist dasselbe: ein feines Gewebe in einem Rahmen, das Mücken, Fliegen und andere Insekten draußen hält und frische Luft hereinlässt. Ich fertige Fliegengitter als Spannrahmen oder Drehrahmen für Fenster, als Pendel- oder Schiebetür für Terrasse und Balkon und als Abdeckung für Kellerlichtschächte – jeweils nach Maß.',
       },
       {
-        q: 'Welche Stoffe eignen sich für welchen Raum?',
-        a: 'Für Wohnzimmer empfehle ich hochwertige Dekorationsstoffe, für Schlafzimmer blickdichte Varianten. In Küche und Bad sollten pflegeleichte, feuchtigkeitsbeständige Stoffe zum Einsatz kommen. Kinderzimmer profitieren von robusten, waschbaren Materialien.',
+        q: 'Für welche Orte bieten Sie Insektenschutz an?',
+        a: 'Für ganz Kreuzau mit allen Ortsteilen – zum Beispiel Drove, Stockheim, Winden, Obermaubach, Untermaubach, Boich, Leversbach, Thum und Üdingen – sowie für Düren, Nideggen, Hürtgenwald, Vettweiß, Nörvenich und die weitere Umgebung. Zur Beratung und zum Aufmaß komme ich zu Ihnen nach Hause, kostenlos und unverbindlich.',
       },
       {
-        q: 'Wie lange dauert es von der Bestellung bis zur Montage?',
-        a: 'Die Dauer variiert je nach Umfang und aktueller Auslastung. Meine Auslastung ist derzeit sehr hoch – eine konkrete Zeitspanne kann ich Ihnen nur bei einer individuellen Anfrage nennen. Bei Eilwünschen prüfe ich gerne die Möglichkeiten.',
+        q: 'Welcher Insektenschutz passt am besten zu meinen Fenstern?',
+        a: 'Das hängt von Ihren Fenstern und Nutzungsgewohnheiten ab. Spannrahmen eignen sich ideal für Fenster, die selten geöffnet werden. Drehrahmen sind perfekt für Fenster mit Dreh-Kipp-Funktion. Bei Terrassentüren empfehle ich Pendel- oder Schiebetüren. Bei einem kostenlosen Beratungstermin vor Ort finde ich die optimale Lösung für Sie.',
       },
       {
-        q: 'Können Sie auch alte Gardinenschienen nutzen?',
-        a: 'Ja, in vielen Fällen können vorhandene Schienen weiterverwendet werden. Ich prüfe bei der Beratung, ob die bestehende Aufhängung für die gewünschte Gardine geeignet ist. Falls nötig, tausche ich die Schiene gleich mit aus.',
+        q: 'Wie lange dauert die Montage von Insektenschutz?',
+        a: 'Die Dauer hängt vom Umfang und den Gegebenheiten vor Ort ab. Meine Auslastung ist derzeit sehr hoch – wie lange es in Ihrem Fall dauert, kann ich Ihnen nur bei einer konkreten Anfrage individuell sagen. Gerne besprechen wir das bei der Beratung.',
+      },
+      {
+        q: 'Gibt es Fliegengitter für Allergiker oder Haushalte mit Katzen?',
+        a: 'Ja. Neben dem Standardgewebe gibt es Pollenschutzgewebe, das auch einen Großteil der Pollen draußen hält, und besonders reißfestes Gewebe für Haushalte mit Katzen oder Hunden. Welches Gewebe zu Ihrem Fenster und Ihrem Alltag passt, bespreche ich mit Ihnen bei der Beratung vor Ort.',
+      },
+      {
+        q: 'Kann ich Insektenschutz auch bei Dachfenstern anbringen?',
+        a: 'Ja, auch für Dachfenster gibt es passende Lösungen. Hier setze ich auf spezielle Spannrahmen oder Rollos, die sich der Schräge anpassen. Ich berate Sie gerne zu den Möglichkeiten für Ihr Dachfenster.',
+      },
+      {
+        q: 'Wie pflege ich meinen Insektenschutz richtig?',
+        a: 'Das Gewebe lässt sich einfach mit einem feuchten Tuch oder Staubsauger auf niedriger Stufe reinigen. Die Rahmen wischen Sie am besten mit einem milden Reinigungsmittel ab. Eine gründliche Reinigung empfehle ich 1–2 mal pro Jahr.',
       },
     ],
   },
@@ -101,51 +112,44 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
   },
   {
-    slug: 'insektenschutz',
-    name: 'Insektenschutz',
-    groupId: 'p-insektenschutz',
-    h1: 'Insektenschutz & Fliegengitter in Kreuzau & Düren',
+    slug: 'gardinen',
+    name: 'Gardinen',
+    groupId: 'p-gardinen',
+    h1: 'Gardinen nach Maß in Kreuzau & Düren',
     intro:
-      'Genießen Sie frische Luft ohne lästige Insekten. Ich fertige Fliegengitter und Insektenschutz für Fenster, Türen und Lichtschächte nach Maß – für Kreuzau, Düren und die ganze Region, passgenau gefertigt und professionell montiert.',
-    photo: { name: 'schiebetuer', width: 1400, alt: 'Frau öffnet eine Insektenschutz-Schiebetür an der Terrasse' },
+      'Maßgefertigte Gardinen für Ihr Zuhause in Kreuzau, Düren und Umgebung. Ich berate Sie persönlich, nehme präzise Maß und montiere Ihre neuen Gardinen fachgerecht – alles aus einer Hand.',
+    photo: { name: 'gardinen', width: 1800, alt: 'Maßgefertigte Gardinen' },
     lead: {
-      title: 'Frische Luft ohne Mücken',
+      title: 'Individuelle Gardinen nach Maß',
       paragraphs: [
-        'Welches Fliegengitter passt, hängt von Ihren Fenstern und Türen ab: Spannrahmen für Fenster, die selten geöffnet werden, Drehrahmen für Fenster mit Dreh-Kipp-Funktion, Pendel- oder Schiebetüren für Terrasse und Balkon.',
-        'Auch für Dachfenster und Kellerlichtschächte gibt es passende Lösungen. Ich messe alles bei Ihnen vor Ort aus, lasse es passgenau fertigen und montiere es fachgerecht.',
+        'Gardinen sind mehr als nur Dekoration – sie schaffen Atmosphäre, regulieren das Licht und schützen Ihre Privatsphäre. Bei Wohnambiente Lindstädt erhalten Sie Gardinen, die perfekt zu Ihrem Wohnstil passen.',
+        'Ich komme zu Ihnen nach Hause, berate Sie ausführlich zu Stoffen, Farben und Designs und nehme präzise Maß. So erhalten Sie Gardinen, die nicht nur schön aussehen, sondern auch perfekt passen.',
       ],
       features: [
         'Kostenlose Beratung bei Ihnen zu Hause',
-        'Passgenau gefertigt',
-        'Für Fenster, Türen und Lichtschächte',
-        'Lösungen auch für Dachfenster',
+        'Große Auswahl an Stoffen und Designs',
+        'Präzises Aufmaß vor Ort',
+        'Maßanfertigung in höchster Qualität',
         'Professionelle Montage',
+        'Langjährige Erfahrung',
       ],
     },
     faqs: [
       {
-        q: 'Ist ein Fliegengitter dasselbe wie Insektenschutz?',
-        a: 'Ja, gemeint ist dasselbe: ein feines Gewebe in einem Rahmen, das Mücken, Fliegen und andere Insekten draußen hält und frische Luft hereinlässt. Ich fertige Fliegengitter als Spannrahmen oder Drehrahmen für Fenster, als Pendel- oder Schiebetür für Terrasse und Balkon und als Abdeckung für Kellerlichtschächte – jeweils nach Maß.',
+        q: 'Wie läuft eine Gardinen-Beratung bei Ihnen ab?',
+        a: 'Ich komme zu Ihnen nach Hause mit Stoffmustern, Katalogen und Ideen. Gemeinsam schauen wir uns Ihre Räume an, besprechen Ihre Wünsche bezüglich Stil, Lichteinfall und Pflegeleichtigkeit. Ich nehme direkt Maß und erstelle Ihnen ein unverbindliches Angebot.',
       },
       {
-        q: 'Für welche Orte bieten Sie Insektenschutz an?',
-        a: 'Für ganz Kreuzau mit allen Ortsteilen – zum Beispiel Drove, Stockheim, Winden, Obermaubach, Untermaubach, Boich, Leversbach, Thum und Üdingen – sowie für Düren, Nideggen, Hürtgenwald, Vettweiß, Nörvenich und die weitere Umgebung. Zur Beratung und zum Aufmaß komme ich zu Ihnen nach Hause, kostenlos und unverbindlich.',
+        q: 'Welche Stoffe eignen sich für welchen Raum?',
+        a: 'Für Wohnzimmer empfehle ich hochwertige Dekorationsstoffe, für Schlafzimmer blickdichte Varianten. In Küche und Bad sollten pflegeleichte, feuchtigkeitsbeständige Stoffe zum Einsatz kommen. Kinderzimmer profitieren von robusten, waschbaren Materialien.',
       },
       {
-        q: 'Welcher Insektenschutz passt am besten zu meinen Fenstern?',
-        a: 'Das hängt von Ihren Fenstern und Nutzungsgewohnheiten ab. Spannrahmen eignen sich ideal für Fenster, die selten geöffnet werden. Drehrahmen sind perfekt für Fenster mit Dreh-Kipp-Funktion. Bei Terrassentüren empfehle ich Pendel- oder Schiebetüren. Bei einem kostenlosen Beratungstermin vor Ort finde ich die optimale Lösung für Sie.',
+        q: 'Wie lange dauert es von der Bestellung bis zur Montage?',
+        a: 'Die Dauer variiert je nach Umfang und aktueller Auslastung. Meine Auslastung ist derzeit sehr hoch – eine konkrete Zeitspanne kann ich Ihnen nur bei einer individuellen Anfrage nennen. Bei Eilwünschen prüfe ich gerne die Möglichkeiten.',
       },
       {
-        q: 'Wie lange dauert die Montage von Insektenschutz?',
-        a: 'Die Dauer hängt vom Umfang und den Gegebenheiten vor Ort ab. Meine Auslastung ist derzeit sehr hoch – wie lange es in Ihrem Fall dauert, kann ich Ihnen nur bei einer konkreten Anfrage individuell sagen. Gerne besprechen wir das bei der Beratung.',
-      },
-      {
-        q: 'Kann ich Insektenschutz auch bei Dachfenstern anbringen?',
-        a: 'Ja, auch für Dachfenster gibt es passende Lösungen. Hier setze ich auf spezielle Spannrahmen oder Rollos, die sich der Schräge anpassen. Ich berate Sie gerne zu den Möglichkeiten für Ihr Dachfenster.',
-      },
-      {
-        q: 'Wie pflege ich meinen Insektenschutz richtig?',
-        a: 'Das Gewebe lässt sich einfach mit einem feuchten Tuch oder Staubsauger auf niedriger Stufe reinigen. Die Rahmen wischen Sie am besten mit einem milden Reinigungsmittel ab. Eine gründliche Reinigung empfehle ich 1–2 mal pro Jahr.',
+        q: 'Können Sie auch alte Gardinenschienen nutzen?',
+        a: 'Ja, in vielen Fällen können vorhandene Schienen weiterverwendet werden. Ich prüfe bei der Beratung, ob die bestehende Aufhängung für die gewünschte Gardine geeignet ist. Falls nötig, tausche ich die Schiene gleich mit aus.',
       },
     ],
   },
@@ -156,7 +160,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'Polsterei in Kreuzau & Düren',
     intro:
       'Professionelle Polsterarbeiten in der gesamten Region. Ich gebe Ihren Lieblingsstücken neues Leben – durch Neubezug, Reparatur oder Restaurierung.',
-    photo: { name: 'flaechenvorhang', width: 1348, alt: 'Wohnzimmer mit Sofa vor hellen Flächenvorhängen' },
+    photo: {
+      name: 'portfolio/sofa-knopfheftung',
+      width: 1148,
+      alt: 'Antikes Sofa mit Knopfheftung, von Verena Lindstädt neu gepolstert und mit hellblauem Samt bezogen',
+    },
     lead: {
       title: 'Ihre Möbel in guten Händen',
       paragraphs: [
@@ -224,9 +232,9 @@ export type PageMeta = { title: string; description: string; noindex?: boolean }
 // Titles stay below ~60 characters before the " | Wohnambiente Lindstädt" suffix where possible.
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Raumausstatter in Kreuzau bei Düren',
+    title: 'Raumausstatterin in Kreuzau & Düren – Insektenschutz & mehr',
     description:
-      'Raumausstattermeisterin Verena Lindstädt in Kreuzau bei Düren: Gardinen, Sonnenschutz, Insektenschutz und Polsterei nach Maß. Kostenlose Beratung bei Ihnen zu Hause – Tel. 02422 504344.',
+      'Raumausstattermeisterin Verena Lindstädt in Kreuzau bei Düren: Insektenschutz und Fliegengitter, Sonnenschutz, Gardinen und Polsterei nach Maß. Kostenlose Beratung bei Ihnen zu Hause – Tel. 02422 504344.',
   },
   '/gardinen': {
     title: 'Gardinen & Vorhänge nach Maß in Kreuzau & Düren',
@@ -246,7 +254,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   '/polsterei': {
     title: 'Polsterei in Kreuzau & Düren – Möbel neu beziehen',
     description:
-      'Polsterei in Kreuzau & Düren: Sofa, Sessel und Stühle neu beziehen, Polsterarbeiten und Restaurierung vom Raumausstatter-Meisterbetrieb. Tel. 02422 504344.',
+      'Polsterei in Kreuzau & Düren: Sofa, Sessel und Stühle neu beziehen, Polsterarbeiten und Restaurierung vom Raumausstatter-Meisterbetrieb – mit Vorher-nachher-Bildern. Tel. 02422 504344.',
   },
   '/raumausstatter-dueren': {
     title: 'Raumausstatter für Düren – Gardinen & Sonnenschutz',
@@ -266,7 +274,7 @@ export const REDIRECTS: Record<string, string> = {
   '/ueber-mich': '/#ueber-mich',
   '/kontakt': '/#kontakt',
   '/partner': '/#marken',
-  '/galerie': '/',
+  '/galerie': '/#arbeiten',
 }
 
 export function routeFor(pathname: string): string {

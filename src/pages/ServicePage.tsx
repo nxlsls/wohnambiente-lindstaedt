@@ -1,7 +1,8 @@
-import { PRODUCT_GROUPS } from '../content'
+import { PRODUCTS_NOTE, PRODUCT_GROUPS } from '../content'
 import { SERVICE_PAGES } from '../pages-data'
 import type { ServicePageData } from '../pages-data'
 import { PageHero } from '../components/PageHero'
+import { Portfolio } from '../components/Portfolio'
 import { ProductGroupView, Questions, Steps, Visit, useReveal } from '../components/Sections'
 
 function Lead({ page }: { page: ServicePageData }) {
@@ -62,8 +63,10 @@ export function ServicePage({ page }: { page: ServicePageData }) {
       {group && (
         <section id="produkte" ref={products} tabIndex={-1} className="products products--page" aria-label={`${page.name}: Produkte`}>
           <ProductGroupView group={group} detailed />
+          <p className="products-note">{PRODUCTS_NOTE}</p>
         </section>
       )}
+      {page.slug === 'polsterei' && <Portfolio title="Meine Arbeiten" />}
       <Steps />
       <Questions items={page.faqs} title={`Fragen zu ${page.name === 'Polsterei' ? 'Polsterarbeiten' : page.name}`} />
       <MoreServices current={page.slug} />

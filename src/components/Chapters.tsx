@@ -39,9 +39,11 @@ export function Statement() {
     <section id="leistungen" ref={scope} tabIndex={-1} className="statement" aria-labelledby="statement-title">
       <p className="label star-rule">Was ich für Sie mache</p>
       <h2 id="statement-title" className="statement-title poster">
-        {SERVICES_WORDS.map((word, i) => (
+        {SERVICES_WORDS.map(({ word, slug }, i) => (
           <Fragment key={word}>
-            <span className={`st-line${i % 2 ? ' st-line--right' : ''}`}>{word}</span>{' '}
+            <a className={`st-line${i % 2 ? ' st-line--right' : ''}`} href={`/${slug}`}>
+              {word}
+            </a>{' '}
           </Fragment>
         ))}
       </h2>
@@ -49,13 +51,13 @@ export function Statement() {
         <p className="statement-text">{SERVICES_TEXT}</p>
         <a
           className="text-link label"
-          href="#produkte"
+          href="#arbeiten"
           onClick={(e) => {
             e.preventDefault()
-            scrollToSection('produkte')
+            scrollToSection('arbeiten')
           }}
         >
-          Alle Produkte ansehen <span aria-hidden="true">→</span>
+          Meine Arbeiten ansehen <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>

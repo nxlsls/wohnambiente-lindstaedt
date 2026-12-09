@@ -1,6 +1,6 @@
-/* Wohnambiente Lindstädt — Entwurf im Stil „Mirror Frame“, angepasst:
-   der Rahmen ist ein Fensterrahmen in Navy, Schrift wie im Logo (Raleway), Farben aus Logo und Visitenkarte.
-   Bewusst ruhig: größere Schrift, wenig Bewegung, Telefonnummer immer sichtbar. */
+/* Wohnambiente Lindstädt — ruhig und minimalistisch: helle Seite ohne Rahmen, oben eine schlanke Leiste,
+   Schrift wie im Logo (Raleway), Farben aus Logo und Visitenkarte.
+   Bewusst ruhig: größere Schrift, wenig Bewegung, Telefonnummer oben immer sichtbar. */
 
 :root {
   --frame: #2a2b3c; /* Navy der Visitenkarte */
@@ -15,9 +15,7 @@
   --linen-70: rgb(246 245 240 / 0.74);
   --linen-20: rgb(246 245 240 / 0.2);
 
-  --ft: 64px;
-  --fs: 14px;
-  --fb: 52px;
+  --ft: 72px; /* height of the bar at the top */
   --pad: 5vw;
 
   --display: 'Raleway Variable', ui-sans-serif, system-ui, sans-serif;
@@ -28,9 +26,7 @@
 
 @media (max-width: 767px) {
   :root {
-    --ft: 58px;
-    --fs: 8px;
-    --fb: 52px;
+    --ft: 60px;
     --pad: 6vw;
   }
 }
@@ -44,7 +40,7 @@
 }
 
 html {
-  background: var(--frame);
+  background: var(--linen);
   overflow-x: clip;
 }
 
@@ -185,8 +181,7 @@ button {
   outline-offset: 3px;
 }
 
-.topbar :focus-visible,
-.bottombar :focus-visible,
+.topbar--open :focus-visible,
 .menu :focus-visible,
 .products :focus-visible {
   outline-color: var(--sage);
@@ -211,60 +206,66 @@ button {
   transform: none;
 }
 
-/* ---------- The window frame ---------- */
+/* ---------- The bar at the top ---------- */
 
-.window {
+.topbar {
   position: fixed;
-  top: var(--ft);
-  right: var(--fs);
-  bottom: var(--fb);
-  left: var(--fs);
-  border-radius: 16px;
-  box-shadow: 0 0 0 200vmax var(--frame);
-  pointer-events: none;
-  z-index: 40;
-}
-
-.topbar,
-.bottombar {
-  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  background: var(--frame);
-  color: var(--linen);
-  padding: 0 max(var(--fs), 16px);
+  height: var(--ft);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 var(--pad);
+  background: rgb(246 245 240 / 0.92);
+  border-bottom: 1px solid rgb(42 43 60 / 0.08);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transition:
+    background-color 300ms,
+    color 300ms,
+    border-color 300ms;
 }
 
-.topbar {
-  top: 0;
-  height: var(--ft);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  column-gap: 32px;
-  align-items: center;
+/* With the menu open the bar turns navy and becomes part of the menu. */
+.topbar--open {
+  background: var(--frame);
+  border-color: transparent;
+  color: var(--linen);
 }
 
 .brand {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 14px;
   min-height: 44px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
-  height: 32px;
+  height: 30px;
   width: auto;
 }
 
-/* The name as on the logo: WOHNAMBIENTE in light, LINDSTÄDT in sage. */
+.brand-mark--dark,
+.topbar--open .brand-mark--light {
+  display: none;
+}
+
+.topbar--open .brand-mark--dark {
+  display: block;
+}
+
+/* The name as on the logo: WOHNAMBIENTE, then LINDSTÄDT in green. */
 .brand-name {
   display: flex;
   column-gap: 0.6em;
   font-family: var(--display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.2;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -272,42 +273,110 @@ button {
 }
 
 .brand-sub {
+  color: var(--sage-deep);
+  transition: color 300ms;
+}
+
+.topbar--open .brand-sub {
   color: var(--sage);
 }
 
 .topbar-nav {
   display: none;
-  gap: 36px;
+  margin-left: auto;
+  gap: 28px;
 }
 
 .topbar-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--linen-70);
+  font-size: 12px;
+  color: var(--mute);
   transition: color 150ms;
 }
 
-@media (min-width: 1180px) {
+.topbar-nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.topbar-nav a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: var(--sage-deep);
+}
+
+/* Wide screens: the services and Kontakt in the bar, the menu button shows only its icon. */
+@media (min-width: 1440px) {
   .topbar-nav {
     display: flex;
   }
+
+  .menu-btn-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* The menu lists the same links in large type. */
+.topbar--open .topbar-nav {
+  visibility: hidden;
+}
+
+.topbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.topbar-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: inherit;
+  transition: color 150ms;
+}
+
+.topbar-phone-icon {
+  flex: none;
+  color: var(--sage-deep);
+}
+
+.topbar--open .topbar-phone-icon {
+  color: var(--sage);
 }
 
 .menu-btn {
-  grid-column: 3;
-  justify-self: end;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 48px;
-  padding: 0 4px;
-  font-size: 14px;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 13px;
+}
+
+/* Room for "Schließen", so nothing moves when the menu opens. */
+.menu-btn-text {
+  min-width: 7.4em;
+  text-align: right;
 }
 
 .menu-icon {
   position: relative;
-  width: 16px;
+  width: 18px;
   height: 12px;
 }
 
@@ -315,7 +384,7 @@ button {
   position: absolute;
   left: 0;
   top: 50%;
-  width: 16px;
+  width: 18px;
   height: 1.5px;
   margin-top: -0.75px;
   background: currentColor;
@@ -338,37 +407,8 @@ button {
   transform: rotate(-45deg);
 }
 
-.bottombar {
-  bottom: 0;
-  height: var(--fb);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.bottombar-note {
-  min-width: 0;
-  color: var(--linen-70);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bottombar-cta {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 15px;
-  color: var(--sage);
-  transition: color 150ms;
-}
-
 @media (max-width: 767px) {
   .topbar {
-    display: flex;
-    justify-content: space-between;
     gap: 12px;
   }
 
@@ -377,103 +417,184 @@ button {
   }
 
   .brand-mark {
-    height: 26px;
+    height: 24px;
   }
 
   /* Phone: two lines like the logo. */
   .brand-name {
     flex-direction: column;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0.16em;
   }
 
   .brand-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     letter-spacing: 0.3em;
   }
-}
 
-@media (max-width: 400px) {
-  .bottombar-cta-verb {
+  .topbar-end {
+    gap: 6px;
+  }
+
+  /* Phone: the number becomes a round call button. */
+  .topbar-phone {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .topbar-phone-number {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .menu-btn {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .menu-btn-text {
     display: none;
   }
 }
 
-/* The menu, written on the frame */
+/* ---------- The menu: a navy page under the bar ---------- */
 
 .menu {
   position: fixed;
-  top: calc(var(--ft) + 3vh);
-  left: max(var(--fs), 20px);
-  z-index: 50;
-  visibility: hidden;
+  top: var(--ft);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px 64px;
+  padding: 4vh var(--pad) 6vh;
+  overflow-y: auto;
+  background: var(--frame);
+  color: var(--linen);
   opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms,
+    visibility 0s 300ms;
 }
 
-/* Each row masks its word; the height term shrinks the words on short screens so all six
-   plus the contact lines stay on the frame above the corner window. */
+.menu--open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms;
+}
+
+/* Each row masks its word; the words rise in one after another. */
 .menu-list li {
   overflow: hidden;
-  padding-top: 0.1em;
-  margin-top: -0.1em;
-  font-size: min(6.4vw, calc((100vh - 400px) / 5.6));
+  padding-top: 0.08em;
+  margin-top: -0.08em;
 }
 
 .menu-link {
   display: block;
-  padding: 4px 0;
-  font-weight: 400;
+  padding: 2px 0;
+  font-weight: 300;
+  font-size: clamp(2.25rem, min(6.4vw, 8vh), 5.75rem);
+  line-height: 1.12;
   color: var(--linen);
-  transition: color 150ms;
+  transform: translateY(105%);
+  /* --d: set per row, so the words rise in one after another. */
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    color 150ms;
+}
+
+.menu--open .menu-link {
+  transform: none;
+}
+
+.menu-link[aria-current='page'] {
+  color: var(--sage);
 }
 
 .menu-link:focus-visible {
   outline-offset: -3px;
 }
 
-.menu-ctas {
-  margin-top: 24px;
+.menu-side {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  padding-bottom: 10px;
+}
+
+.menu-side-title {
+  margin-bottom: 8px;
+  color: var(--sage);
 }
 
 .menu-cta {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 14px;
-  color: var(--sage);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--linen);
   transition: color 150ms;
 }
 
 .menu-legal {
   display: flex;
-  gap: 24px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 24px;
 }
 
 .menu-legal a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  font-size: 12px;
   color: var(--linen-70);
   transition: color 150ms;
 }
 
 @media (max-width: 767px) {
-  .menu-list li {
-    font-size: min(11vw, calc((70vh - 330px) / 5.6));
+  .menu {
+    grid-template-columns: 1fr;
+    align-items: start;
+    align-content: space-between;
+    padding-top: 3vh;
   }
 
-  .menu-ctas {
-    margin-top: 14px;
+  .menu-link {
+    font-size: min(10.5vw, 6.4vh);
+  }
+
+  .menu-cta {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu-link {
+    transition: none;
+  }
+
+  .menu-link {
+    transform: none;
   }
 }
 
 main {
   padding-top: var(--ft);
-  padding-bottom: var(--fb);
   outline: none;
 }
 
@@ -521,7 +642,7 @@ main [id] {
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: max(calc(100svh - var(--ft) - var(--fb)), 600px);
+  min-height: max(calc(100svh - var(--ft)), 600px);
   padding-top: clamp(32px, 6svh, 72px);
   background: var(--linen);
 }
@@ -801,6 +922,7 @@ main [id] {
 
 .st-line {
   display: block;
+  transition: color 200ms;
 }
 
 .st-line--right {
@@ -982,8 +1104,14 @@ main [id] {
   padding: 8rem var(--pad);
 }
 
+.products--page .products-note {
+  margin-top: 3rem;
+  padding-top: 18px;
+  border-top: 1px solid var(--linen-20);
+}
+
 .products-note {
-  max-width: 26rem;
+  max-width: 34rem;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--linen-70);
@@ -1133,6 +1261,251 @@ main [id] {
   .pg-card-name,
   .pg-list-name {
     font-size: 1.4375rem;
+  }
+}
+
+/* ---------- Portfolio: a strip of photos to swipe through ---------- */
+
+.works {
+  padding: 8rem 0 7rem;
+  border-top: 1px solid var(--line);
+}
+
+.works-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 64px;
+  padding: 0 var(--pad);
+}
+
+.works-head .section-title {
+  margin-top: 20px;
+  font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+  line-height: 1;
+}
+
+.works-intro {
+  max-width: 27rem;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.works-intro .text-link {
+  margin-top: 8px;
+}
+
+.works-track {
+  margin-top: 3.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+}
+
+.works-track::-webkit-scrollbar {
+  display: none;
+}
+
+.works-track:focus-visible {
+  outline-offset: -3px;
+}
+
+/* All photos share one height; their width follows the photo (--ar = width / height).
+   On phones wide photos are capped at the screen width and come out lower. */
+.works-list {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 2.2vw, 36px);
+  width: max-content;
+  padding: 0 var(--pad);
+}
+
+.work {
+  --h: clamp(320px, 58svh, 600px);
+  flex: none;
+  width: min(calc(var(--h) * var(--ar)), 84vw);
+  scroll-snap-align: start;
+}
+
+.work-photo {
+  position: relative;
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  background: var(--linen-2);
+}
+
+.work-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-photo-before {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.work-photo-before.is-shown {
+  opacity: 1;
+}
+
+/* The small picture in the corner: tap to see the other state. */
+.work-switch {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: clamp(72px, 28%, 124px);
+  padding: 4px 4px 0;
+  background: var(--linen);
+  box-shadow: 0 10px 30px -12px rgb(42 43 60 / 0.55);
+  text-align: left;
+  transition: transform 200ms;
+}
+
+.work-switch img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.work-switch-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.work-switch-label::after {
+  content: '⇄';
+  content: '⇄' / '';
+  letter-spacing: 0;
+  color: var(--sage-deep);
+}
+
+.work-state {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+  background: var(--frame);
+  color: var(--linen);
+}
+
+.work-caption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-content: start;
+  margin-top: 16px;
+}
+
+.work-no {
+  grid-row: span 2;
+  padding-top: 4px;
+  color: var(--sage-deep);
+}
+
+.work-title {
+  display: block;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.work-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.works-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 1.5rem;
+  padding: 0 var(--pad);
+}
+
+.works-count {
+  min-width: 5.5em;
+  color: var(--mute);
+}
+
+.works-progress {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.works-progress span {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 300ms;
+}
+
+.works-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.works-btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font-size: 20px;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    opacity 150ms;
+}
+
+.works-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .works {
+    padding: 5.5rem 0 5rem;
+  }
+
+  .works-track {
+    margin-top: 2.5rem;
+  }
+
+  .work {
+    --h: clamp(300px, 54svh, 480px);
+  }
+
+  .work-title {
+    font-size: 1.25rem;
+  }
+
+  .works-controls {
+    gap: 16px;
+  }
+
+  .works-btn {
+    width: 46px;
+    height: 46px;
   }
 }
 
@@ -1433,7 +1806,7 @@ main [id] {
     position: sticky;
     top: var(--ft);
     align-self: start;
-    height: calc(100svh - var(--ft) - var(--fb));
+    height: calc(100svh - var(--ft));
   }
 }
 
@@ -1672,7 +2045,7 @@ main [id] {
 .page-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: max(calc(78svh - var(--ft) - var(--fb)), 520px);
+  min-height: max(calc(78svh - var(--ft)), 520px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1965,14 +2338,27 @@ main [id] {
 /* ---------- Hover (pointer devices only) ---------- */
 
 @media (hover: hover) {
-  .bottombar-cta:hover,
-  .menu-cta:hover {
-    color: var(--linen);
-  }
-
+  .menu-cta:hover,
   .menu-link:hover,
   .menu-legal a:hover {
     color: var(--sage);
+  }
+
+  .topbar-phone:hover {
+    color: var(--sage-deep);
+  }
+
+  .topbar--open .topbar-phone:hover {
+    color: var(--sage);
+  }
+
+  .works-btn:not(:disabled):hover {
+    background: var(--ink);
+    color: var(--linen);
+  }
+
+  .work-switch:hover {
+    transform: translateY(-2px);
   }
 
   .btn:hover {
@@ -1982,7 +2368,7 @@ main [id] {
   }
 
   .topbar-nav a:hover {
-    color: var(--sage);
+    color: var(--ink);
   }
 
   .hero-phone:hover {
@@ -1993,6 +2379,14 @@ main [id] {
   .text-link:hover span,
   .more-link:hover span {
     transform: translateX(8px);
+  }
+
+  .st-line:hover {
+    color: var(--sage-deep);
+  }
+
+  .st-line--right:hover {
+    color: var(--ink);
   }
 
   .crumbs a:hover {

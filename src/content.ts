@@ -34,13 +34,17 @@ export const SHOP = {
 
 export const APPOINTMENTS = 'Termine nach Vereinbarung'
 
-export const NAV = [
-  { id: 'leistungen', label: 'Leistungen', top: true },
-  { id: 'produkte', label: 'Produkte', top: true },
-  { id: 'ablauf', label: 'Ablauf', top: false },
-  { id: 'ueber-mich', label: 'Über mich', top: true },
-  { id: 'fragen', label: 'Fragen', top: false },
-  { id: 'kontakt', label: 'Kontakt', top: true },
+// href: a page of its own; section: a section of the start page. top: also in the bar at the top.
+export type NavItem = { label: string; href?: string; section?: string; top?: boolean }
+
+export const NAV: NavItem[] = [
+  { label: 'Insektenschutz', href: '/insektenschutz', top: true },
+  { label: 'Sonnenschutz', href: '/sonnenschutz', top: true },
+  { label: 'Gardinen', href: '/gardinen', top: true },
+  { label: 'Polsterei', href: '/polsterei', top: true },
+  { label: 'Arbeiten', section: 'arbeiten' },
+  { label: 'Über mich', section: 'ueber-mich' },
+  { label: 'Kontakt', section: 'kontakt', top: true },
 ]
 
 export const HERO_PHOTO = {
@@ -49,20 +53,25 @@ export const HERO_PHOTO = {
   alt: 'Heller Wohnraum mit zwei Sesseln und einer Holzjalousie am hohen Fenster',
 }
 
+export type ServiceSlug = 'gardinen' | 'sonnenschutz' | 'insektenschutz' | 'polsterei'
+
 export const HERO_EYEBROW = 'Raumausstattermeisterin für Kreuzau & Düren'
 export const HERO_LINES = ['Wohnambiente', 'Lindstädt']
 
 export const HERO_INTRO =
-  'Gardinen, Sonnenschutz, Insektenschutz und Polsterei nach Maß – persönlich beraten, genau gemessen, sauber montiert. Ich komme zu Ihnen nach Hause.'
+  'Insektenschutz, Sonnenschutz, Gardinen und Polsterei nach Maß – persönlich beraten, genau gemessen, sauber montiert. Ich komme zu Ihnen nach Hause.'
 
 export const HERO_POINTS = ['Beratung kostenlos und unverbindlich', 'Meisterin seit 2001', 'Aufmaß und Montage aus einer Hand']
 
-export const SERVICES_WORDS = ['Gardinen', 'Sonnenschutz', 'Insektenschutz', 'Polsterei']
+export const SERVICES_WORDS: { word: string; slug: ServiceSlug }[] = [
+  { word: 'Insektenschutz', slug: 'insektenschutz' },
+  { word: 'Sonnenschutz', slug: 'sonnenschutz' },
+  { word: 'Gardinen', slug: 'gardinen' },
+  { word: 'Polsterei', slug: 'polsterei' },
+]
 
 export const SERVICES_TEXT =
   'Alles aus einer Hand: Ich komme mit Stoffen und Mustern zu Ihnen nach Hause, nehme selbst Maß, lasse alles passgenau fertigen und montiere es bei Ihnen. Seit 2001 als Meisterin im Handwerk, seit 2018 mit eigenem Betrieb in Kreuzau.'
-
-export type ServiceSlug = 'gardinen' | 'sonnenschutz' | 'insektenschutz' | 'polsterei'
 
 type Chapter = {
   word: string
@@ -80,15 +89,15 @@ type Chapter = {
 
 export const CHAPTERS: Chapter[] = [
   {
-    word: 'Gardinen',
-    slug: 'gardinen',
-    photo: 'gardinen',
-    photoWidth: 1800,
-    alt: 'Maßgefertigte Gardinen',
+    word: 'Insektenschutz',
+    slug: 'insektenschutz',
+    photo: 'schiebetuer',
+    photoWidth: 1400,
+    alt: 'Frau öffnet eine Insektenschutz-Schiebetür an der Terrasse',
     photoSide: 'right',
-    text: 'Vorhänge, Flächenvorhänge, Raffrollos und Dekorationen nach Maß. Ich bringe Stoffmuster mit, berate Sie zu Licht, Stil und Pflege und hänge alles fachgerecht auf.',
-    size: 15,
-    sizePhone: 19,
+    text: 'Fliegengitter nach Maß: Spannrahmen, Drehrahmen, Pendel- und Schiebetüren sowie Lichtschachtabdeckungen. Frische Luft ohne Mücken – passgenau für Ihre Fenster und Türen.',
+    size: 9.5,
+    sizePhone: 11.5,
   },
   {
     word: 'Sonnenschutz',
@@ -102,22 +111,22 @@ export const CHAPTERS: Chapter[] = [
     sizePhone: 13,
   },
   {
-    word: 'Insektenschutz',
-    slug: 'insektenschutz',
-    photo: 'schiebetuer',
-    photoWidth: 1400,
-    alt: 'Frau öffnet eine Insektenschutz-Schiebetür an der Terrasse',
+    word: 'Gardinen',
+    slug: 'gardinen',
+    photo: 'gardinen',
+    photoWidth: 1800,
+    alt: 'Maßgefertigte Gardinen',
     photoSide: 'right',
-    text: 'Spannrahmen, Drehrahmen, Pendel- und Schiebetüren sowie Lichtschachtabdeckungen. Frische Luft ohne Mücken – maßgefertigt für Ihre Fenster und Türen.',
-    size: 9.5,
-    sizePhone: 11.5,
+    text: 'Vorhänge, Flächenvorhänge, Raffrollos und Dekorationen nach Maß. Ich bringe Stoffmuster mit, berate Sie zu Licht, Stil und Pflege und hänge alles fachgerecht auf.',
+    size: 15,
+    sizePhone: 19,
   },
   {
     word: 'Polsterei',
     slug: 'polsterei',
-    photo: 'flaechenvorhang',
-    photoWidth: 1348,
-    alt: 'Wohnzimmer mit Sofa vor hellen Flächenvorhängen',
+    photo: 'portfolio/sofa-knopfheftung',
+    photoWidth: 1148,
+    alt: 'Antikes Sofa mit Knopfheftung, von Verena Lindstädt neu gepolstert und mit hellblauem Samt bezogen',
     photoSide: 'left',
     text: 'Neubezug, Polsterarbeiten und Restaurierung. Gute alte Möbel haben oft ein Gestell, das noch Jahrzehnte hält – mit neuem Bezug werden sie wieder zum Lieblingsstück.',
     size: 14,
@@ -249,13 +258,6 @@ export const PRODUCT_GROUPS: ProductGroup[] = [
     slug: 'polsterei',
     linkLabel: 'Mehr zur Polsterei',
     kind: 'list',
-    photo: {
-      name: 'sessel',
-      width: 1200,
-      alt: 'Sessel, von Verena Lindstädt neu bezogen',
-      portrait: true,
-      caption: 'Eigene Arbeit: ein Sessel nach dem Neubezug.',
-    },
     items: [
       { name: 'Neubezug', text: 'Sofa, Sessel und Stühle mit neuem Stoff – große Auswahl, auch strapazierfähig für Haushalte mit Haustieren.' },
       { name: 'Polsterarbeiten', text: 'Neue Polsterung, Federn und Reparaturen am Gestell.' },

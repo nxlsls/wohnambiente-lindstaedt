@@ -16,8 +16,6 @@ export const PHOTOS = [
   { name: 'gardinen', width: 1800, file: 'gardinen.png' },
   { name: 'jalousie', width: 1400 },
   { name: 'schiebetuer', width: 1400 },
-  // Phone photo in portrait: cut to 4:5 around the armchair.
-  { name: 'sessel', width: 1200, extract: { left: 0, top: 848, width: 1744, height: 2180 } },
   { name: 'verena', width: 800, file: 'verena.webp' },
   ...['plissee', 'wabenplissee', 'rollo', 'doppelrollo', 'holzjalousie', 'lamellenvorhang', 'spannrahmen', 'drehrahmen', 'pendeltuer', 'lichtschacht'].map(
     (name) => ({ name, width: 900 }),

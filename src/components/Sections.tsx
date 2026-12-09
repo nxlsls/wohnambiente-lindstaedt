@@ -9,8 +9,6 @@ import {
   BRANDS,
   BRANDS_INTRO,
   MILESTONES,
-  PRODUCTS_NOTE,
-  PRODUCT_GROUPS,
   SHOP,
   SHOWROOM_NOTE,
   STEPS,
@@ -111,23 +109,6 @@ export function ProductGroupView({ group, count, detailed }: GroupProps) {
           {group.linkLabel} <span aria-hidden="true">→</span>
         </a>
       )}
-    </section>
-  )
-}
-
-export function Products() {
-  const scope = useReveal('.pg')
-  return (
-    <section id="produkte" ref={scope} tabIndex={-1} className="products" aria-labelledby="produkte-title">
-      <div className="section-head">
-        <h2 id="produkte-title" className="section-title poster">
-          Produkte
-        </h2>
-        <p className="products-note">{PRODUCTS_NOTE}</p>
-      </div>
-      {PRODUCT_GROUPS.map((group, gi) => (
-        <ProductGroupView key={group.id} group={group} count={`0${gi + 1} / 0${PRODUCT_GROUPS.length}`} />
-      ))}
     </section>
   )
 }

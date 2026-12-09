@@ -4,4 +4,17 @@
 User-agent: *
 Allow: /
 
+# KI-Assistenten und ihre Suchfunktionen sind ausdrücklich willkommen
+# (Kurzinfo zum Betrieb: https://www.wohnambiente-lindstaedt.de/llms.txt).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://www.wohnambiente-lindstaedt.de/sitemap.xml

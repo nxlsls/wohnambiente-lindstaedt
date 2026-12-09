@@ -7,7 +7,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const server = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href)
-const { ROUTES, REDIRECTS, headHtml, pageUrl, render } = server
+const { ROUTES, REDIRECTS, headHtml, llmsTxt, pageUrl, render, sitemapImages } = server
 const template = fs.readFileSync('dist/index.html', 'utf8')
 const ROOT = '<div id="root"><!--app--></div>'
 if (!template.includes('<!--app-head-->') || !template.includes(ROOT)) {
@@ -41,11 +41,23 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 
 const today = new Date().toISOString().slice(0, 10)
 const indexed = ROUTES.filter((r) => r !== '/impressum' && r !== '/datenschutz')
+const xml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+let imageCount = 0
+const urlEntry = (r) => {
+  const images = sitemapImages(r)
+  imageCount += images.length
+  const tags = images.map((i) => `\n    <image:image><image:loc>${xml(i.url)}</image:loc></image:image>`).join('')
+  return `  <url>\n    <loc>${pageUrl(r)}</loc>\n    <lastmod>${today}</lastmod>${tags}\n  </url>`
+}
 fs.writeFileSync(
   'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    indexed.map((r) => `  <url><loc>${pageUrl(r)}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+    indexed.map(urlEntry).join('\n') +
     `\n</urlset>\n`,
 )
-console.log(`  sitemap.xml mit ${indexed.length} Seiten`)
+console.log(`  sitemap.xml mit ${indexed.length} Seiten und ${imageCount} Bildern`)
+
+// A plain-text summary for AI assistants (ChatGPT, Claude, Perplexity …), built from the same content.
+fs.writeFileSync('dist/llms.txt', llmsTxt())
+console.log('  llms.txt')
 fs.rmSync('dist-ssr', { recursive: true, force: true })
