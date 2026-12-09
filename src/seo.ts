@@ -1,5 +1,5 @@
 // Head tags and structured data (schema.org) for every page, written into the prerendered HTML.
-import { AREA, AREA_MORE, CHAPTERS, HERO_PHOTO, MILESTONES, PRODUCT_GROUPS, PRODUCTS_NOTE, QUESTIONS, SHOP, SITE_URL } from './content'
+import { AREA, AREA_MORE, SERVICES, HERO_PHOTO, MILESTONES, PRODUCT_GROUPS, PRODUCTS_NOTE, QUESTIONS, SHOP, SITE_URL } from './content'
 import { DUEREN, PAGE_META, SERVICE_PAGES } from './pages-data'
 import type { Faq } from './pages-data'
 import { WORKS } from './portfolio'
@@ -73,7 +73,7 @@ const business = {
   faxNumber: SHOP.faxIntl,
   email: SHOP.email,
   slogan: 'Raumausstattung nach Maß – persönlich beraten, genau gemessen, sauber montiert.',
-  image: [`${SITE_URL}/og-image.jpg`, ...CHAPTERS.map((c) => photoUrl(c.photo)), ...WORKS.slice(0, 4).map((w) => photoUrl(w.after.name))],
+  image: [`${SITE_URL}/og-image.jpg`, ...SERVICES.map((c) => photoUrl(c.photo)), ...WORKS.slice(0, 4).map((w) => photoUrl(w.after.name))],
   logo: `${SITE_URL}/favicon.png`,
   address: {
     '@type': 'PostalAddress',
@@ -229,7 +229,7 @@ export function headHtml(path: string) {
 export function sitemapImages(path: string): { url: string; caption: string }[] {
   const service = SERVICE_PAGES.find((s) => `/${s.slug}` === path)
   const works = WORKS.map((w) => ({ url: photoUrl(w.after.name), caption: `${w.title} – ${w.after.alt}` }))
-  if (path === '/') return [{ url: photoUrl(HERO_PHOTO.name), caption: HERO_PHOTO.alt }, ...CHAPTERS.map((c) => ({ url: photoUrl(c.photo), caption: c.alt })), ...works]
+  if (path === '/') return [{ url: photoUrl(HERO_PHOTO.name), caption: HERO_PHOTO.alt }, ...SERVICES.map((c) => ({ url: photoUrl(c.photo), caption: c.alt })), ...works]
   if (path === '/raumausstatter-dueren') return [{ url: photoUrl(DUEREN.photo.name), caption: DUEREN.photo.alt }]
   if (!service) return []
   const group = PRODUCT_GROUPS.find((g) => g.id === service.groupId)

@@ -207,14 +207,18 @@ export function Questions({ items, title = 'Häufige Fragen' }: { items: Faq[]; 
       <h2 id="fragen-title" className="section-title poster">
         {title}
       </h2>
-      <dl className="faq">
+      {/* Closed until tapped; <details> works without JavaScript and search engines read the answers. */}
+      <div className="faq">
         {items.map((item) => (
-          <div key={item.q}>
-            <dt className="poster">{item.q}</dt>
-            <dd>{item.a}</dd>
-          </div>
+          <details key={item.q} className="faq-item">
+            <summary className="faq-q poster">
+              {item.q}
+              <span className="faq-icon" aria-hidden="true" />
+            </summary>
+            <p className="faq-a">{item.a}</p>
+          </details>
         ))}
-      </dl>
+      </div>
     </section>
   )
 }

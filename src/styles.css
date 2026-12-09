@@ -130,12 +130,6 @@ button {
   text-transform: uppercase;
 }
 
-/* Light text blended with "difference": navy on linen and bright photo areas, light on dark ones. */
-.blend-word {
-  color: #cccab4;
-  mix-blend-mode: difference;
-}
-
 /* The logo's divider: a hairline, the asterisk, a hairline. */
 .star-rule {
   display: flex;
@@ -674,7 +668,6 @@ main [id] {
 }
 
 .hero-content {
-  width: min(44rem, 52vw);
   margin: auto 0;
   padding-top: clamp(24px, 6svh, 64px);
 }
@@ -695,13 +688,13 @@ main [id] {
   opacity: 0.6;
 }
 
-/* "Wohnambiente" is 6.8 em wide in Raleway Light: 6.6vw stays inside the text column. */
+/* "Wohnambiente" is 6.8 em wide in Raleway Light: at most about 43 % of the window. */
 .hero-headline {
   display: block;
   margin-top: 22px;
   font-family: var(--display);
   font-weight: 300;
-  font-size: clamp(3rem, min(6.6vw, 12svh), 7rem);
+  font-size: clamp(3rem, min(6.3vw, 12svh), 6.75rem);
   line-height: 1;
   letter-spacing: -0.025em;
 }
@@ -711,10 +704,11 @@ main [id] {
   color: var(--sage-deep);
 }
 
-/* Each line is a mask the words rise out of; the padding keeps descenders visible. */
+/* Each line is a mask the words rise out of; the padding keeps descenders visible.
+   Clipped only above and below, so no letter is ever cut off at the side. */
 .h-line {
   display: block;
-  overflow: hidden;
+  clip-path: inset(0 -100vw);
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
 }
@@ -783,27 +777,31 @@ main [id] {
   color: var(--sage-deep);
 }
 
-/* Tablets and phones: the photo fills the screen too; it fades out towards the bottom,
-   where the text sits. */
+/* Tablets and phones: the photo takes the upper part of the screen, as large as the text
+   below leaves room for, and shows the whole room; its lower edge fades into the page. */
 @media (max-width: 1023px) {
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    order: -1;
+    flex: 1 0 auto;
+    min-height: 32svh;
+    margin: 0 calc(var(--pad) * -1) 24px;
+  }
+
   .hero-photo img {
-    object-position: 68% 30%;
+    position: absolute;
+    inset: 0;
+    object-position: 60% 70%;
   }
 
   .hero-photo::after {
-    background: linear-gradient(
-      0deg,
-      var(--linen) 0%,
-      rgb(246 245 240 / 0.95) 54%,
-      rgb(246 245 240 / 0.6) 68%,
-      rgb(246 245 240 / 0) 84%
-    );
+    background: linear-gradient(0deg, var(--linen) 0%, rgb(246 245 240 / 0) 28%);
   }
 
   .hero-content {
-    width: auto;
     max-width: 36rem;
-    margin: auto 0 0;
+    margin: 0;
     padding-top: 0;
   }
 
@@ -859,178 +857,133 @@ main [id] {
   }
 }
 
-/* ---------- Statement ---------- */
+/* ---------- Leistungen: four quiet rows, the details are on each service's page ---------- */
 
-.statement {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 90svh;
-  overflow: hidden;
-  padding: 7rem var(--pad);
-}
-
-.statement > .label {
-  margin-bottom: 28px;
-}
-
-.statement-title {
-  font-size: 8.4vw;
-  line-height: 1;
-}
-
-.st-line {
-  display: block;
-  transition: color 200ms;
-}
-
-.st-line--right {
-  text-align: right;
-  color: var(--sage-deep);
-}
-
-.statement-foot {
-  margin-top: 3.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-}
-
-.statement-text {
-  max-width: 38rem;
-  font-size: 1.1875rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 767px) {
-  .statement {
-    padding: 5rem var(--pad);
-  }
-
-  .statement-title {
-    font-size: 10.6vw;
-  }
-
-  .statement-text {
-    font-size: 1.0625rem;
-  }
-}
-
-/* ---------- Service chapters ---------- */
-
-.chapter {
-  position: relative;
-  min-height: 100svh;
-  overflow: hidden;
-  --photo-w: 52%;
-  --anchor: 48%;
-}
-
-.chapter--alt {
+.services {
+  padding: 8rem var(--pad) 7rem;
   background: var(--linen-2);
 }
 
-.chapter-photo {
-  position: absolute;
-  overflow: hidden;
-  top: 10%;
-  height: 74%;
-  width: var(--photo-w);
+.services-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 27rem);
+  grid-template-rows: auto auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 64px;
 }
 
-.chapter-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.1);
+.services-head .label {
+  grid-column: 1 / -1;
 }
 
-.chapter[data-side='right'] .chapter-photo {
-  right: 0;
+.services-title {
+  font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+  line-height: 1;
 }
 
-.chapter[data-side='left'] .chapter-photo {
-  left: 0;
+.services-intro {
+  line-height: 1.6;
+  color: var(--mute);
 }
 
-.chapter-word {
-  position: absolute;
-  top: 30%;
-  white-space: nowrap;
-  font-size: var(--word-size);
-  line-height: 0.92;
+.services-list {
+  margin-top: 4rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.chapter[data-side='right'] .chapter-word {
-  left: var(--anchor);
-  transform: translateX(-50%);
+.service-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr) 128px 2.5rem;
+  align-items: center;
+  column-gap: 2rem;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
 }
 
-.chapter[data-side='left'] .chapter-word {
-  right: var(--anchor);
-  transform: translateX(50%);
-}
-
-.chapter-text {
-  position: absolute;
-  bottom: 6%;
-  max-width: 27rem;
-  padding: 0 var(--pad);
-}
-
-.chapter[data-side='right'] .chapter-text {
-  left: 0;
-}
-
-.chapter[data-side='left'] .chapter-text {
-  right: 0;
-}
-
-.chapter-text .label {
+.service-no {
   color: var(--sage-deep);
 }
 
-.chapter-text p + p {
-  margin-top: 12px;
-  font-size: 1.125rem;
-  line-height: 1.6;
+.service-name {
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.05;
+  transition: color 200ms;
 }
 
-@media (max-width: 767px) {
-  .chapter {
-    --photo-w: 80%;
-    --anchor: 22%;
-    --word-size: var(--word-size-m) !important;
-    min-height: 0;
-    height: max(100svh, 720px);
+.service-short {
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.service-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.service-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.service-arrow {
+  justify-self: end;
+  font-size: 1.5rem;
+  color: var(--sage-deep);
+  transition: transform 200ms;
+}
+
+@media (max-width: 899px) {
+  .services {
+    padding: 5.5rem var(--pad);
   }
 
-  .chapter-photo {
-    top: 8%;
-    height: 52%;
+  .services-head {
+    grid-template-columns: 1fr;
   }
 
-  .chapter-word {
-    top: 46%;
+  .services-list {
+    margin-top: 2.5rem;
   }
 
-  .chapter[data-side='right'] .chapter-word {
-    left: 50%;
+  /* Phones: number and name on top, the line below, the photo small on the right. */
+  .service-row {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-areas:
+      'no thumb'
+      'name thumb'
+      'short thumb';
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 4px;
+    padding: 20px 0;
   }
 
-  .chapter[data-side='left'] .chapter-word {
-    right: 50%;
+  .service-no {
+    grid-area: no;
   }
 
-  .chapter-text {
-    bottom: 5%;
-    max-width: none;
+  .service-name {
+    grid-area: name;
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
   }
 
-  .chapter-text p + p {
-    font-size: 1.0625rem;
+  .service-short {
+    grid-area: short;
+    font-size: 1rem;
+  }
+
+  .service-thumb {
+    grid-area: thumb;
+    align-self: center;
+    aspect-ratio: 1;
+  }
+
+  .service-arrow {
+    display: none;
   }
 }
 
@@ -1703,31 +1656,116 @@ main [id] {
   background: var(--linen-2);
 }
 
-/* All answers stay open: nothing to click, nothing hidden. */
-.faq {
-  margin-top: 3.5rem;
+/* Desktop: the title on the left, the questions on the right; every answer closed until tapped. */
+.questions {
   display: grid;
-  column-gap: 4rem;
-  row-gap: 2.5rem;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem 6vw;
+  align-items: start;
 }
 
-.faq > div {
+.questions .section-title {
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+  line-height: 1;
+}
+
+.faq {
   border-top: 1px solid var(--line);
-  padding-top: 20px;
 }
 
-.faq dt {
-  font-size: 1.625rem;
-  line-height: 1.2;
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding: 18px 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
   letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+  transition: color 150ms;
 }
 
-.faq dd {
-  margin-top: 12px;
-  max-width: 34rem;
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 4px;
+}
+
+/* A plus that turns into a minus. */
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 16px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--sage-deep);
+  transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq-item[open] .faq-icon::after {
+  transform: rotate(0deg);
+}
+
+.faq-a {
+  max-width: 38rem;
+  padding: 0 40px 24px 0;
   line-height: 1.65;
   color: var(--mute);
+}
+
+/* Where the browser can, the answer opens smoothly instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      content-visibility 300ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (hover: hover) {
+  .faq-q:hover {
+    color: var(--sage-deep);
+  }
+}
+
+@media (max-width: 1023px) {
+  .questions {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1735,12 +1773,13 @@ main [id] {
     padding: 5.5rem var(--pad);
   }
 
-  .faq {
-    grid-template-columns: 1fr;
+  .faq-q {
+    min-height: 64px;
+    font-size: 1.1875rem;
   }
 
-  .faq dt {
-    font-size: 1.375rem;
+  .faq-a {
+    padding-right: 0;
   }
 }
 
@@ -1968,7 +2007,9 @@ main [id] {
     grid-template-columns: 1fr;
   }
 
+  /* Phone: the ways to get in touch first, the map below them. */
   .visit-map {
+    order: 2;
     height: 56svh;
   }
 
@@ -2023,16 +2064,24 @@ main [id] {
   color: var(--mute);
 }
 
-.mech-list {
+.mech-pick {
   margin-top: 2.5rem;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+
+.mech-list {
+  margin-top: 12px;
   border-top: 1px solid var(--line);
 }
 
 .mech-tab {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: start;
   width: 100%;
-  padding: 16px 0;
+  padding: 16px 4px 16px 0;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: none;
@@ -2055,6 +2104,29 @@ main [id] {
   line-height: 1.3;
   letter-spacing: -0.01em;
   transition: color 150ms;
+}
+
+/* A radio-like ring: empty for the others, filled for the one shown. */
+.mech-tab-dot {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+  transition:
+    opacity 150ms,
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.mech-tab[aria-pressed='true'] .mech-tab-dot {
+  opacity: 1;
+  border-color: var(--sage-deep);
+  background: var(--sage-deep);
+  box-shadow: inset 0 0 0 3px var(--linen-2);
 }
 
 /* The short text opens under the chosen system (0fr → 1fr: height without measuring). */
@@ -2369,7 +2441,9 @@ main [id] {
   }
 
   .mech-tab-no,
-  .mech-tab-more {
+  .mech-tab-more,
+  .mech-tab-dot,
+  .mech-pick {
     display: none;
   }
 
@@ -2390,6 +2464,10 @@ main [id] {
 @media (hover: hover) {
   .mech-tab:hover .mech-tab-name {
     color: var(--ink);
+  }
+
+  .mech-tab:hover .mech-tab-dot {
+    opacity: 1;
   }
 }
 
@@ -2555,10 +2633,6 @@ main [id] {
 .text-link--light {
   margin-top: 2rem;
   color: var(--sage);
-}
-
-.chapter-text .text-link {
-  margin-top: 6px;
 }
 
 .more {
@@ -2742,12 +2816,16 @@ main [id] {
     transform: translateX(8px);
   }
 
-  .st-line:hover {
+  .service-row:hover .service-name {
     color: var(--sage-deep);
   }
 
-  .st-line--right:hover {
-    color: var(--ink);
+  .service-row:hover .service-thumb img {
+    transform: scale(1.06);
+  }
+
+  .service-row:hover .service-arrow {
+    transform: translateX(8px);
   }
 
   .crumbs a:hover {

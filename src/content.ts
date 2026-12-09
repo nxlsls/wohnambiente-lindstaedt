@@ -63,41 +63,28 @@ export const HERO_INTRO =
 
 export const HERO_POINTS = ['Beratung kostenlos und unverbindlich', 'Meisterin seit 2001', 'Aufmaß und Montage aus einer Hand']
 
-export const SERVICES_WORDS: { word: string; slug: ServiceSlug }[] = [
-  { word: 'Insektenschutz', slug: 'insektenschutz' },
-  { word: 'Sonnenschutz', slug: 'sonnenschutz' },
-  { word: 'Gardinen', slug: 'gardinen' },
-  { word: 'Polsterei', slug: 'polsterei' },
-]
-
 export const SERVICES_TEXT =
   'Alles aus einer Hand: Ich komme mit Stoffen und Mustern zu Ihnen nach Hause, nehme selbst Maß, lasse alles passgenau fertigen und montiere es bei Ihnen. Seit 2001 als Meisterin im Handwerk, seit 2018 mit eigenem Betrieb in Kreuzau.'
 
-type Chapter = {
+// The four services on the start page: a short line there, everything else on their own page.
+type Service = {
   word: string
   slug: ServiceSlug
   photo: string
-  // Width of the largest photo file (see scripts/build-photos.mjs), used for the srcset.
+  // Width of the largest photo file (see scripts/build-photos.mjs).
   photoWidth: number
   alt: string
-  photoSide: 'left' | 'right'
-  text: string
-  // Word size so long words still fit: desktop and phone, in vw.
-  size: number
-  sizePhone: number
+  short: string
 }
 
-export const CHAPTERS: Chapter[] = [
+export const SERVICES: Service[] = [
   {
     word: 'Insektenschutz',
     slug: 'insektenschutz',
     photo: 'schiebetuer',
     photoWidth: 1400,
     alt: 'Frau öffnet eine Insektenschutz-Schiebetür an der Terrasse',
-    photoSide: 'right',
-    text: 'Fliegengitter nach Maß: Spannrahmen, Drehrahmen, Pendel- und Schiebetüren sowie Lichtschachtabdeckungen. Frische Luft ohne Mücken – passgenau für Ihre Fenster und Türen.',
-    size: 9.5,
-    sizePhone: 11.5,
+    short: 'Fliegengitter für Fenster, Türen und Lichtschächte',
   },
   {
     word: 'Sonnenschutz',
@@ -105,10 +92,7 @@ export const CHAPTERS: Chapter[] = [
     photo: 'jalousie',
     photoWidth: 1400,
     alt: 'Dunkelblaue Jalousien an drei Schlafzimmerfenstern',
-    photoSide: 'left',
-    text: 'Plissees, Wabenplissees, Rollos, Jalousien und Lamellenvorhänge – passgenau für jedes Fenster. Viele Systeme lassen sich mit Klemmträgern ganz ohne Bohren befestigen.',
-    size: 11,
-    sizePhone: 13,
+    short: 'Plissees, Rollos, Jalousien – auch ohne Bohren',
   },
   {
     word: 'Gardinen',
@@ -116,21 +100,15 @@ export const CHAPTERS: Chapter[] = [
     photo: 'gardinen',
     photoWidth: 1800,
     alt: 'Maßgefertigte Gardinen',
-    photoSide: 'right',
-    text: 'Vorhänge, Flächenvorhänge, Raffrollos und Dekorationen nach Maß. Ich bringe Stoffmuster mit, berate Sie zu Licht, Stil und Pflege und hänge alles fachgerecht auf.',
-    size: 15,
-    sizePhone: 19,
+    short: 'Vorhänge und Flächenvorhänge nach Maß',
   },
   {
     word: 'Polsterei',
     slug: 'polsterei',
-    photo: 'portfolio/sofa-knopfheftung',
-    photoWidth: 1148,
-    alt: 'Antikes Sofa mit Knopfheftung, von Verena Lindstädt neu gepolstert und mit hellblauem Samt bezogen',
-    photoSide: 'left',
-    text: 'Neubezug, Polsterarbeiten und Restaurierung. Gute alte Möbel haben oft ein Gestell, das noch Jahrzehnte hält – mit neuem Bezug werden sie wieder zum Lieblingsstück.',
-    size: 14,
-    sizePhone: 17,
+    photo: 'flaechenvorhang',
+    photoWidth: 1348,
+    alt: 'Wohnzimmer mit Sofa vor hellen Flächenvorhängen',
+    short: 'Sofas und Sessel neu beziehen und aufpolstern',
   },
 ]
 

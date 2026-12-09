@@ -102,6 +102,11 @@ export function Mechanics({ slug }: { slug: ServiceSlug }) {
         </h2>
         <p className="mech-intro">{page.intro}</p>
         {page.systems.length > 1 && (
+          <p className="mech-pick" aria-hidden="true">
+            {page.systems.length} Systeme – wählen Sie eins aus
+          </p>
+        )}
+        {page.systems.length > 1 && (
           <ul className="mech-list" aria-label="Systeme">
             {page.systems.map((s, i) => (
               <li key={s.name}>
@@ -110,6 +115,7 @@ export function Mechanics({ slug }: { slug: ServiceSlug }) {
                     0{i + 1}
                   </span>
                   <span className="mech-tab-name">{s.name}</span>
+                  <span className="mech-tab-dot" aria-hidden="true" />
                   <span className="mech-tab-more">
                     <span className="mech-tab-text">{s.text}</span>
                   </span>

@@ -285,39 +285,46 @@ const doppelrollo: MechSystem = {
   name: 'Doppelrollo',
   text: 'Zwei Stofflagen mit Streifen – stufenlos von hell bis blickdicht.',
   caption:
-    'Zwei Stofflagen mit Streifen laufen hintereinander. Liegen die Streifen übereinander, fällt Licht durch; verschoben werden sie blickdicht.',
+    'Herablassen und hochziehen wie ein Rollo. Dazu laufen zwei Stofflagen mit Streifen hintereinander: liegen die Streifen übereinander, fällt Licht durch, verschoben wird es blickdicht.',
   controls: [
+    { label: 'Herablassen', min: 0, max: 1, start: 0, hint: 0.86, ends: ['oben', 'unten'], text: pct },
     {
       label: 'Verschieben',
       min: 0,
       max: 1,
       start: 0,
-      hint: 1,
+      hint: 0.7,
       ends: ['hell', 'blickdicht'],
       text: (v) => (v < 0.25 ? 'hell' : v > 0.8 ? 'blickdicht' : 'halb offen'),
     },
   ],
-  draw: ([t], id) => {
+  draw: ([down, t], id) => {
     const period = 24
     const band = 12
+    const y = 44 + down * 218
     const rows = Array.from({ length: 11 }, (_, i) => i - 1)
     const layer = (off: number, key: string) =>
       rows.map((k) => <rect key={key + k} className="m-stripe" x={146} y={44 + k * period + off} width={188} height={band} />)
+    const mid = 44 + (y - 44) * 0.45
     return (
       <>
         <Win />
         <clipPath id={`${id}-clip`}>
-          <rect x={146} y={44} width={188} height={218} />
+          <rect x={146} y={44} width={188} height={y - 44} />
         </clipPath>
-        <rect className="m-fabric m-fabric--sheer" x={146} y={44} width={188} height={218} />
+        <rect className="m-fabric m-fabric--sheer" x={146} y={44} width={188} height={y - 44} />
         <g clipPath={`url(#${id}-clip)`}>
           {layer(-t * 6, 'b')}
           {layer(t * 6, 'f')}
         </g>
         <rect className="m-rail" x={136} y={30} width={208} height={14} rx={7} />
-        <rect className="m-rail" x={144} y={262} width={192} height={5} />
-        <Lbl at={[334, 70]} to={[372, 70]} text="Lage vorn" side="r" />
-        <Lbl at={[146, 150]} to={[110, 150]} text="Lage hinten" side="l" />
+        <rect className="m-rail" x={144} y={y} width={192} height={5} />
+        <path className="m-dash" d="M352 40V196M358 40V196" />
+        <circle className="m-ink" cx={355} cy={200} r={3} />
+        <Lbl at={[140, 37]} to={[110, 37]} text="Welle" side="l" />
+        {down > 0.2 && <Lbl at={[146, mid]} to={[110, mid]} text="Zwei Stofflagen" side="l" />}
+        <Lbl at={[336, y + 2]} to={[372, Math.min(y + 2, 262)]} text="Fallstab" side="r" />
+        <Lbl at={[358, 120]} to={[380, 96]} text="Kette" side="r" />
       </>
     )
   },
@@ -327,38 +334,48 @@ const jalousie: MechSystem = {
   name: 'Jalousie',
   text: 'Lamellen aus Aluminium oder Holz, das Licht lässt sich genau lenken.',
   caption:
-    'Durch Wenden der Lamellen lenken Sie das Licht: waagerecht fällt es herein, schräg wird es an die Decke gelenkt, geschlossen bleibt es draußen.',
-  controls: [{ label: 'Wenden', min: 0, max: 1, start: 0, hint: 0.55, ends: ['offen', 'geschlossen'], text: pct }],
-  draw: ([t], id) => {
-    const deg = t * 84
+    'Hochgezogen legen sich die Lamellen oben zu einem schmalen Paket zusammen. Heruntergelassen lenken Sie das Licht durch Wenden: waagerecht fällt es herein, schräg an die Decke, geschlossen bleibt es draußen.',
+  controls: [
+    { label: 'Herablassen', min: 0, max: 1, start: 0, hint: 1, ends: ['oben', 'unten'], text: pct },
+    { label: 'Wenden', min: 0, max: 1, start: 0, hint: 0.55, ends: ['offen', 'geschlossen'], text: pct },
+  ],
+  draw: ([down, t], id) => {
+    const gap = lerp(2.6, 12.6, down)
+    // Stacked slats lie flat; they can only turn once there is room between them.
+    const deg = t * 84 * clamp((gap - 2.6) / 6)
     const h = Math.max(1.4, 15 * Math.sin(rad(deg)))
-    const ys = Array.from({ length: 17 }, (_, i) => 52 + i * 12.6)
+    const ys = Array.from({ length: 17 }, (_, i) => 50 + i * gap)
+    const rail = ys[16] + 8
     const dx = 8 * Math.cos(rad(deg))
     const dy = 8 * Math.sin(rad(deg))
-    const reach = lerp(380, 414, t)
     return (
       <>
         <Win />
-        <path d="M188 40V266M292 40V266" className="m-faint" />
-        {ys.map((y) => (
-          <rect key={y} className="m-slat" x={146} y={y - h / 2} width={188} height={h} />
+        <path d={`M188 40V${rail}M292 40V${rail}`} className="m-faint" />
+        {ys.map((y, i) => (
+          <rect key={i} className="m-slat" x={146} y={y - h / 2} width={188} height={h} />
         ))}
         <rect className="m-rail" x={140} y={32} width={200} height={10} />
+        <rect className="m-rail" x={144} y={rail} width={192} height={5} />
         <g>
           {ys
             .filter((_, i) => i % 3 === 1)
-            .map((y) => (
-              <path key={y} className="m-thick" d={`M${414 - dx} ${y - dy}L${414 + dx} ${y + dy}`} />
+            .map((y, i) => (
+              <path key={i} className="m-thick" d={`M${414 - dx} ${y - dy}L${414 + dx} ${y + dy}`} />
             ))}
-          {[78, 154, 230].map((y) => (
-            <path key={y} className="m-ray" d={`M466 ${y - 40}L${reach} ${y - 40 + (466 - reach) * 0.62}`} markerEnd={`url(#${id}-arrow)`} />
-          ))}
+          {[78, 154, 230].map((y) => {
+            const blocked = y + 13 < rail
+            const reach = blocked ? lerp(380, 414, t) : 372
+            return (
+              <path key={y} className="m-ray" d={`M466 ${y - 40}L${reach} ${y - 40 + (466 - reach) * 0.62}`} markerEnd={`url(#${id}-arrow)`} />
+            )
+          })}
         </g>
         <text className="m-small" x={414} y={312} textAnchor="middle">
           seitlich
         </text>
-        <Lbl at={[146, 120]} to={[110, 120]} text="Lamellen" side="l" />
-        <Lbl at={[188, 220]} to={[110, 220]} text="Leiterkordel" side="l" />
+        <Lbl at={[146, ys[4]]} to={[110, Math.max(ys[4], 90)]} text="Lamellen" side="l" />
+        {down > 0.3 && <Lbl at={[188, lerp(ys[0], rail, 0.8)]} to={[110, lerp(ys[0], rail, 0.8)]} text="Leiterkordel" side="l" />}
         <Lbl at={[460, 44]} to={[460, 22]} text="Licht" side="l" />
       </>
     )

@@ -160,11 +160,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     h1: 'Polsterei in Kreuzau & Düren',
     intro:
       'Professionelle Polsterarbeiten in der gesamten Region. Ich gebe Ihren Lieblingsstücken neues Leben – durch Neubezug, Reparatur oder Restaurierung.',
-    photo: {
-      name: 'portfolio/sofa-knopfheftung',
-      width: 1148,
-      alt: 'Antikes Sofa mit Knopfheftung, von Verena Lindstädt neu gepolstert und mit hellblauem Samt bezogen',
-    },
+    photo: { name: 'flaechenvorhang', width: 1348, alt: 'Wohnzimmer mit Sofa vor hellen Flächenvorhängen' },
     lead: {
       title: 'Ihre Möbel in guten Händen',
       paragraphs: [
