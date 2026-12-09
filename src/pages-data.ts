@@ -225,37 +225,38 @@ export const DUEREN = {
 
 export type PageMeta = { title: string; description: string; noindex?: boolean }
 
-// Titles stay below ~60 characters before the " | Wohnambiente Lindstädt" suffix where possible.
+// With the " | Wohnambiente Lindstädt" suffix titles stay near 60–65 characters and
+// descriptions below ~160, so search results show them in full.
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Raumausstatterin in Kreuzau & Düren – Insektenschutz & mehr',
+    title: 'Raumausstatterin in Kreuzau & Düren',
     description:
-      'Raumausstattermeisterin Verena Lindstädt in Kreuzau bei Düren: Insektenschutz und Fliegengitter, Sonnenschutz, Gardinen und Polsterei nach Maß. Kostenlose Beratung bei Ihnen zu Hause – Tel. 02422 504344.',
+      'Raumausstattermeisterin Verena Lindstädt in Kreuzau bei Düren: Insektenschutz, Sonnenschutz, Gardinen und Polsterei nach Maß. Kostenlose Beratung zu Hause.',
   },
   '/gardinen': {
-    title: 'Gardinen & Vorhänge nach Maß in Kreuzau & Düren',
+    title: 'Gardinen nach Maß in Kreuzau & Düren',
     description:
-      'Gardinen und Vorhänge nach Maß in Kreuzau & Düren: kostenlose Stoffberatung bei Ihnen zu Hause, Aufmaß und Montage vom Raumausstatter-Meisterbetrieb. Tel. 02422 504344.',
+      'Gardinen und Vorhänge nach Maß in Kreuzau & Düren: kostenlose Stoffberatung bei Ihnen zu Hause, Aufmaß und Montage vom Meisterbetrieb. Tel. 02422 504344.',
   },
   '/sonnenschutz': {
-    title: 'Sonnenschutz in Kreuzau & Düren – Plissees & Rollos',
+    title: 'Sonnenschutz nach Maß in Kreuzau & Düren',
     description:
-      'Sonnenschutz nach Maß in Kreuzau & Düren: Plissees, Wabenplissees, Jalousien, Rollos und Lamellenvorhänge. Kostenlose Beratung vor Ort, Aufmaß und Montage vom Meisterbetrieb.',
+      'Sonnenschutz nach Maß in Kreuzau & Düren: Plissees, Wabenplissees, Jalousien, Rollos und Lamellenvorhänge. Kostenlose Beratung, Aufmaß und Montage.',
   },
   '/insektenschutz': {
-    title: 'Insektenschutz Kreuzau & Düren – Fliegengitter nach Maß',
+    title: 'Insektenschutz nach Maß in Kreuzau & Düren',
     description:
-      'Insektenschutz und Fliegengitter nach Maß in Kreuzau, Düren und Umgebung: Spannrahmen, Drehrahmen, Pendel- und Schiebetüren, Lichtschachtabdeckungen. Kostenlose Beratung vor Ort und Montage vom Meisterbetrieb.',
+      'Fliegengitter nach Maß in Kreuzau & Düren: Spannrahmen, Drehrahmen, Pendel- und Schiebetüren, Lichtschachtabdeckungen. Kostenlose Beratung und Montage.',
   },
   '/polsterei': {
-    title: 'Polsterei in Kreuzau & Düren – Möbel neu beziehen',
+    title: 'Polsterei & Neubezug in Kreuzau & Düren',
     description:
-      'Polsterei in Kreuzau & Düren: Sofa, Sessel und Stühle neu beziehen, Polsterarbeiten und Restaurierung vom Raumausstatter-Meisterbetrieb – mit Vorher-nachher-Bildern. Tel. 02422 504344.',
+      'Sofa, Sessel und Stühle neu beziehen in Kreuzau & Düren: Polsterarbeiten und Restaurierung vom Meisterbetrieb – mit Vorher-nachher-Bildern.',
   },
   '/raumausstatter-dueren': {
-    title: 'Raumausstatter für Düren – Gardinen & Sonnenschutz',
+    title: 'Raumausstatter für Düren & Umgebung',
     description:
-      'Raumausstattermeisterin aus Kreuzau für Düren und Umgebung: Gardinen, Plissees, Insektenschutz und Polsterei nach Maß. Kostenlose Beratung bei Ihnen zu Hause – Tel. 02422 504344.',
+      'Raumausstattermeisterin aus Kreuzau für Düren: Gardinen, Plissees, Insektenschutz und Polsterei nach Maß. Kostenlose Beratung zu Hause – Tel. 02422 504344.',
   },
   '/impressum': { title: 'Impressum', description: 'Impressum von Wohnambiente Lindstädt, Raumausstatter-Meisterbetrieb in Kreuzau.' },
   '/datenschutz': { title: 'Datenschutzerklärung', description: 'Datenschutzerklärung von Wohnambiente Lindstädt – Informationen zum Umgang mit Ihren Daten.' },

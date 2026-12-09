@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { ServiceSlug } from '../content'
 import { MECHANICS, MechDefs } from '../mechanics'
+import type { MechPage } from '../mechanics'
 import { MOTION_OK } from '../lib/motion'
 
 const easeOut = (p: number) => 1 - (1 - p) ** 3
@@ -11,6 +12,10 @@ const easeOut = (p: number) => 1 - (1 - p) ** 3
 // it can be moved. With reduced motion it simply shows the resting position.
 export function Mechanics({ slug }: { slug: ServiceSlug }) {
   const page = MECHANICS[slug]
+  return page ? <MechanicsView page={page} /> : null
+}
+
+function MechanicsView({ page }: { page: MechPage }) {
   const [active, setActive] = useState(0)
   const system = page.systems[active]
   const [values, setValues] = useState(() => system.controls.map((c) => c.hint))

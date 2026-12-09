@@ -49,7 +49,7 @@ function Lbl({ at, to, text, side = 'r' }: { at: Pt; to: Pt; text: string; side?
   )
 }
 
-// Mesh for fly screens and dots for upholstery foam.
+// Mesh for fly screens, arrowheads for light rays and swings.
 export function MechDefs({ id }: { id: string }) {
   return (
     <defs>
@@ -59,9 +59,6 @@ export function MechDefs({ id }: { id: string }) {
       <marker id={`${id}-arrow`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path className="m-ink" d="M0 0.5L8 4L0 7.5z" />
       </marker>
-      <pattern id={`${id}-dots`} width="7" height="7" patternUnits="userSpaceOnUse">
-        <circle className="m-dot" cx="3.5" cy="3.5" r="0.9" />
-      </pattern>
     </defs>
   )
 }
@@ -489,74 +486,8 @@ const raffrollo: MechSystem = {
   },
 }
 
-/* ---------- Polsterei ---------- */
-
-const aufbau: MechSystem = {
-  name: 'Aufbau eines Polsters',
-  text: 'Vom Gestell bis zum Bezug – ich erneuere, was nötig ist.',
-  caption:
-    'Unter dem Bezug steckt mehr, als man sieht. Beim Neubezug prüfe ich jede Schicht und erneuere, was nötig ist – Polsterung, Federn, Reparaturen am Gestell.',
-  controls: [{ label: 'Auffächern', min: 0, max: 1, start: 0, hint: 1, ends: ['fertig', 'Schichten'], text: pct }],
-  draw: ([t], id) => {
-    const g = t * 26
-    const labels: [string, number, number][] = [
-      ['Bezug', 196 - g * 4, 92],
-      ['Vlies', 204 - g * 3, 132],
-      ['Polsterung', 222 - g * 2, 172],
-      ['Federn', 242 - g, 212],
-      ['Gestell', 260, 252],
-    ]
-    const springs = Array.from({ length: 16 }, (_, i) => `l8 ${i % 2 ? -8 : 8}`).join('')
-    return (
-      <>
-        <rect className="m-wood" x={110} y={250} width={260} height={20} />
-        <path className="m-faint" d="M120 257H200M230 263H360" />
-        <path d="M118 270v30h12v-30M350 270v30h12v-30" />
-        <path className="m-acc" d={`M116 ${246 - g}${springs}`} />
-        <rect x={112} y={208 - g * 2} width={256} height={30} fill={`url(#${id}-dots)`} />
-        <path className="m-acc" d={`M112 ${204 - g * 3}q32 -6 64 0t64 0t64 0t64 0`} />
-        <path className="m-acc m-thick" d={`M104 ${230 - g * 4}V${200 - g * 4}q0 -6 8 -6H368q8 0 8 6V${230 - g * 4}`} />
-        {labels.map(([text, y, ly]) => (
-          <Lbl key={text} at={[372, y]} to={[396, ly]} text={text} side="r" />
-        ))}
-      </>
-    )
-  },
-}
-
-const knopfheftung: MechSystem = {
-  name: 'Knopfheftung',
-  text: 'Der Bezug wird mit Knöpfen in die Polsterung gezogen.',
-  caption:
-    'Bei der Knopfheftung zieht ein Faden jeden Knopf durch die Polsterung nach unten. So entstehen die typischen Mulden und Falten – wie beim Sofa auf dieser Seite.',
-  controls: [{ label: 'Anziehen', min: 0, max: 1, start: 0, hint: 1, ends: ['glatt', 'geheftet'], text: pct }],
-  draw: ([t], id) => {
-    const buttons = [160, 240, 320]
-    const d = t * 30
-    const yAt = (x: number) => 170 + buttons.reduce((s, b) => s + d * Math.exp(-(((x - b) / 22) ** 2)), 0)
-    const xs = Array.from({ length: 41 }, (_, i) => 80 + i * 8)
-    const surface = xs.map((x) => `${x},${yAt(x).toFixed(1)}`).join(' L')
-    return (
-      <>
-        <path d={`M80 250V${yAt(80)}L${surface}V250Z`} fill={`url(#${id}-dots)`} />
-        <path className="m-acc m-thick" d={`M80 250V${yAt(80)}L${surface}V250`} />
-        <rect className="m-wood" x={72} y={250} width={336} height={12} />
-        {buttons.map((b) => (
-          <g key={b}>
-            <path className="m-dash" d={`M${b} ${yAt(b)}V250`} />
-            <ellipse className="m-ink" cx={b} cy={yAt(b) - 3} rx={7} ry={3.5} />
-            <path className="m-fold" style={{ opacity: t }} d={`M${b - 10} ${yAt(b) - 8}l-16 -10M${b + 10} ${yAt(b) - 8}l16 -10`} />
-          </g>
-        ))}
-        <Lbl at={[160, yAt(160) - 5]} to={[130, 110]} text="Knopf" side="l" />
-        <Lbl at={[240, 236]} to={[430, 230]} text="Faden" side="r" />
-        <Lbl at={[372, yAt(372)]} to={[430, 150]} text="Bezug" side="r" />
-      </>
-    )
-  },
-}
-
-export const MECHANICS: Record<ServiceSlug, MechPage> = {
+// Polsterei has no drawing: its page shows real work instead.
+export const MECHANICS: Partial<Record<ServiceSlug, MechPage>> = {
   insektenschutz: {
     title: 'Welches Fliegengitter passt zu Ihrem Fenster?',
     intro:
@@ -573,10 +504,5 @@ export const MECHANICS: Record<ServiceSlug, MechPage> = {
     title: 'Wie Vorhänge laufen und fallen',
     intro: 'Ob in Falten, glatt wie Paneele oder gerafft – so bewegen sich die verschiedenen Arten. Den passenden Stoff suchen wir gemeinsam bei Ihnen aus.',
     systems: [vorhang, flaechenvorhang, raffrollo],
-  },
-  polsterei: {
-    title: 'Was in einem Polster steckt',
-    intro: 'Ein Polstermöbel besteht aus mehreren Schichten. Ich arbeite sie von innen nach außen auf – so hält es wieder viele Jahre.',
-    systems: [aufbau, knopfheftung],
   },
 }

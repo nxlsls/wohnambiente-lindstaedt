@@ -2267,10 +2267,6 @@ main [id] {
   stroke-width: 0.75;
 }
 
-.m-wood {
-  fill: rgb(150 120 90 / 0.18);
-  stroke: var(--ink);
-}
 
 .m-ray {
   stroke: #c99a3c;
@@ -2290,10 +2286,6 @@ main [id] {
   vector-effect: none;
 }
 
-.m-dot {
-  fill: rgb(61 106 93 / 0.5);
-  stroke: none;
-}
 
 .m-lbl line {
   stroke: var(--mute);

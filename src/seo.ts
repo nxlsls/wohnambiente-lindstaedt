@@ -3,6 +3,7 @@ import { AREA, AREA_MORE, SERVICES, HERO_PHOTO, MILESTONES, PRODUCT_GROUPS, PROD
 import { DUEREN, PAGE_META, SERVICE_PAGES } from './pages-data'
 import type { Faq } from './pages-data'
 import { WORKS } from './portfolio'
+import { MECHANICS } from './mechanics'
 
 const BRAND = SHOP.fullName
 const BUSINESS_ID = `${SITE_URL}/#business`
@@ -269,6 +270,13 @@ export function llmsTxt(): string {
   lines.push(
     `- [Raumausstatter für Düren](${pageUrl('/raumausstatter-dueren')}): ${PAGE_META['/raumausstatter-dueren'].description}`,
     '',
+    '## So funktionieren die Systeme',
+    '',
+    ...SERVICE_PAGES.flatMap((page) => {
+      const mech = MECHANICS[page.slug]
+      return mech ? mech.systems.map((sys) => `- ${sys.name} (${page.h1.split(' ')[0]}): ${sys.text} ${sys.caption.replace(/Lassen Sie den Regler los: (\w)/, (_, c: string) => c.toUpperCase())}`) : []
+    }),
+    '',
     '## Arbeiten aus der Polsterei',
     '',
     ...WORKS.map((w) => `- ${w.title}: ${w.text}${w.before ? ' (mit Vorher-Foto)' : ''}`),
@@ -276,7 +284,7 @@ export function llmsTxt(): string {
     '## Häufige Fragen',
     '',
   )
-  const faqs = [...QUESTIONS, ...(SERVICE_PAGES.find((p) => p.slug === 'insektenschutz')?.faqs ?? [])]
+  const faqs = [...QUESTIONS, ...SERVICE_PAGES.flatMap((p) => p.faqs), ...DUEREN.faqs]
   const seen = new Set<string>()
   for (const f of faqs) {
     if (seen.has(f.q)) continue
