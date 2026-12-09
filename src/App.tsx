@@ -9,6 +9,7 @@ import { Datenschutz, Impressum } from './pages/Legal'
 import { NotFound } from './pages/NotFound'
 import { SERVICE_PAGES } from './pages-data'
 import { fullTitle } from './seo'
+import { scrollToSection } from './lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -29,11 +30,30 @@ export default function App({ path }: { path: string }) {
   useEffect(() => {
     // The built pages carry their title in the HTML; in development it is set here.
     document.title = fullTitle(path)
+    // Opened with a link like /#kontakt (from a sub page or the menu there): go to the
+    // section, and again once fonts and photos above it have their final size.
+    const id = decodeURIComponent(location.hash.slice(1))
+    // Once the visitor scrolls on their own, leave the page where they put it.
+    let touched = false
+    const touch = () => (touched = true)
+    const inputs = ['wheel', 'touchstart', 'keydown'] as const
+    inputs.forEach((t) => window.addEventListener(t, touch, { once: true, passive: true }))
+    const toHash = () => !touched && id && document.getElementById(id) && scrollToSection(id, true)
+    toHash()
     // Measure trigger positions again once the real fonts and photos are in.
-    document.fonts.ready.then(() => ScrollTrigger.refresh())
-    const onLoad = () => ScrollTrigger.refresh()
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh()
+      toHash()
+    })
+    const onLoad = () => {
+      ScrollTrigger.refresh()
+      toHash()
+    }
     window.addEventListener('load', onLoad)
-    return () => window.removeEventListener('load', onLoad)
+    return () => {
+      window.removeEventListener('load', onLoad)
+      inputs.forEach((t) => window.removeEventListener(t, touch))
+    }
   }, [path])
 
   return (

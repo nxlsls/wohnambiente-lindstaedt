@@ -599,7 +599,7 @@ main {
 }
 
 main [id] {
-  scroll-margin-top: calc(var(--ft) + 24px);
+  scroll-margin-top: var(--ft);
 }
 
 /* ---------- Buttons and links ---------- */

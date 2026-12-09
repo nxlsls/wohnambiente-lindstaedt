@@ -50,10 +50,15 @@ export function Header({ open, onOpenChange, path }: Props) {
   const hrefOf = (item: NavItem) => item.href ?? (home ? `#${item.section}` : `/#${item.section}`)
 
   const onNav = (e: MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+    const wasOpen = open
     if (open) setMenu(false)
     if (!home || !item.section) return
     e.preventDefault()
-    scrollToSection(item.section)
+    const id = item.section
+    // Let the closed menu render first (page scrollable again, main no longer inert),
+    // otherwise phones often ignore the scroll.
+    if (wasOpen) requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(id)))
+    else scrollToSection(id)
   }
 
   const link = (item: NavItem, className: string) => (
